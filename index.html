@@ -284,6 +284,10 @@ body.editing .pin.est::before{outline:2px dashed var(--edit);outline-offset:3px}
 .vid-list .vt{font-size:13px;font-weight:600;line-height:1.3}
 .vid-list .vm{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}
 .vid-list .maybe{color:var(--edit)}
+.code-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0;font-size:13px}
+.code-row .code-label{flex:1 1 140px}
+.code-row .code-val{font:700 15px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;padding:4px 8px;border-radius:6px;background:var(--panel-2);border:1px solid var(--border)}
+.code-row .code-src{flex-basis:100%;font-size:11.5px;color:var(--muted)}
 .vid-search{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px!important;font-size:12px;color:var(--muted)}
 .vid-search a{text-decoration:none}
 .me-q{width:100%;margin-top:4px;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;-webkit-appearance:none;appearance:none}
@@ -580,6 +584,7 @@ body.editing .pin.est::before{outline:2px dashed var(--edit);outline-offset:3px}
       </div>
       <h3>How to get there</h3><p id="dHow"></p>
       <h3>What's there</h3><p id="dWhat"></p>
+      <div id="dCodesBox" class="codes-box" hidden><h3>Codes</h3><div id="dCodes"></div></div>
       <div id="dNearBox" hidden>
         <h3>Nearest landmark</h3>
         <p class="d-near" id="dNear"></p>
@@ -607,6 +612,7 @@ body.editing .pin.est::before{outline:2px dashed var(--edit);outline-offset:3px}
       <p class="d-note" id="pCols" hidden></p>
       <div id="pRealBox"><h3>Based on</h3><p id="pReal"></p></div>
       <div id="pNotesBox" hidden><h3>Notes</h3><p id="pNotes"></p></div>
+      <div id="pCodesBox" class="codes-box" hidden><h3>Codes</h3><div id="pCodes"></div></div>
       <div id="pNearBox" hidden><h3>Hidden spots nearby</h3><ul class="near-list" id="pNear"></ul></div>
       <h3>Videos</h3><p class="vid-search" id="pVidSearch"></p>
       <h3>Source</h3><p id="pSource"></p>
@@ -654,7 +660,7 @@ body.editing .pin.est::before{outline:2px dashed var(--edit);outline-offset:3px}
 const DATA = {
   "version": 4,
   "asOf": "2026-11-25",
-  "note": "Whole-game catalog. x and y are in-game metres on the gtadb.org map grid (x east, y north). 'access' is the chapter a spot opens in; 'missable' says when it disappears; 'status' says how well sourced it is. 'placed' says how each pin was positioned: landmark = a named gtadb.org landmark, guide = coordinates published by a guide site, area = the named bay, lake, island or town, estimate = worked out from the guides' directions. 'kind' groups spots by type (secret, stash, cash, operation, collectible, vehicle, fence). 'unplaced' lists known places with no position yet; 'counters' are completion totals without positions; 'tips' are chapter warnings. Codes and web links are left out on purpose.",
+  "note": "Whole-game catalog. x and y are in-game metres on the gtadb.org map grid (x east, y north). 'access' is the chapter a spot opens in; 'missable' says when it disappears; 'status' says how well sourced it is. 'placed' says how each pin was positioned: landmark = a named gtadb.org landmark, guide = coordinates published by a guide site, area = the named bay, lake, island or town, estimate = worked out from the guides' directions. 'kind' groups spots by type (secret, stash, cash, operation, collectible, vehicle, fence). 'unplaced' lists known places with no position yet; 'counters' are completion totals without positions; 'tips' are chapter warnings. \"codes\" lists safe, door and keypad codes as [label, code, source]; the page hides them until asked. Web links are left out on purpose.",
   "map": {
     "tiles": "tiles/{l}/{r}-{c}.jpg",
     "tileSize": 1024,
@@ -1582,7 +1588,14 @@ const DATA = {
       "sources": [
         "VicePulse"
       ],
-      "kind": "secret"
+      "kind": "secret",
+      "codes": [
+        [
+          "Bunker keypad",
+          "3612",
+          "gtaside and GTA Scoop"
+        ]
+      ]
     },
     {
       "id": "tallaloko-turtles",
@@ -1656,7 +1669,19 @@ const DATA = {
         "GTA6Art",
         "gtadb.org"
       ],
-      "kind": "secret"
+      "kind": "secret",
+      "codes": [
+        [
+          "Bunker door",
+          "010317",
+          "Roonby"
+        ],
+        [
+          "Safe inside",
+          "2975",
+          "Roonby"
+        ]
+      ]
     },
     {
       "id": "giant-crab",
@@ -1680,7 +1705,19 @@ const DATA = {
         "GTAside",
         "Gemini guide summary"
       ],
-      "kind": "cash"
+      "kind": "cash",
+      "codes": [
+        [
+          "Boathouse door",
+          "0212",
+          "Roonby"
+        ],
+        [
+          "Safe",
+          "0072",
+          "TheGameHaus"
+        ]
+      ]
     },
     {
       "id": "skunk-ape",
@@ -1825,7 +1862,14 @@ const DATA = {
         "Clutchbase",
         "Gemini guide summary"
       ],
-      "kind": "operation"
+      "kind": "operation",
+      "codes": [
+        [
+          "Upstairs safe (northern building)",
+          "1886",
+          "gta6.house"
+        ]
+      ]
     },
     {
       "id": "kingfisher-shack",
@@ -2677,7 +2721,14 @@ const DATA = {
         "Open Leonida",
         "VicePulse"
       ],
-      "kind": "secret"
+      "kind": "secret",
+      "codes": [
+        [
+          "Big Pine bunker hatch (the code is on a nearby tree)",
+          "085355",
+          "Roonby"
+        ]
+      ]
     },
     {
       "id": "ocean-view-bar",
@@ -3008,6 +3059,13 @@ const DATA = {
       "what": "Meth, cash and a safe; restocks over time.",
       "sources": [
         "Gemini guide summary"
+      ],
+      "codes": [
+        [
+          "Lab safe (circled on a notepad)",
+          "2121",
+          "Roonby"
+        ]
       ]
     },
     {
@@ -3064,6 +3122,13 @@ const DATA = {
         "IGN",
         "itemlevel",
         "Gemini guide summary"
+      ],
+      "codes": [
+        [
+          "Safe under the microwave",
+          "1819",
+          "gta6.house and itemlevel"
+        ]
       ]
     },
     {
@@ -3735,6 +3800,13 @@ const DATA = {
       "sources": [
         "Insider Gaming",
         "Roonby"
+      ],
+      "codes": [
+        [
+          "Garage safe (code is on the side-room wall)",
+          "7777",
+          "Roonby"
+        ]
       ]
     },
     {
@@ -3982,6 +4054,13 @@ const DATA = {
       "sources": [
         "Insider Gaming",
         "Roonby"
+      ],
+      "codes": [
+        [
+          "Back-office safe",
+          "8046",
+          "TheGameHaus"
+        ]
       ]
     },
     {
@@ -4020,6 +4099,13 @@ const DATA = {
       "sources": [
         "Insider Gaming",
         "Roonby"
+      ],
+      "codes": [
+        [
+          "Safe",
+          "1122",
+          "Roonby"
+        ]
       ]
     },
     {
@@ -5601,6 +5687,24 @@ $('clearFound').addEventListener('click', async () => {
 });
 
 /* ---------- details panel ---------- */
+/* Codes stay hidden until asked for: one "Show code" button per code. list = [[label, code, source]] */
+function renderCodes(box, wrap, list) {
+  box.textContent = '';
+  const ok = Array.isArray(list) ? list.filter(c => Array.isArray(c) && c[1]) : [];
+  wrap.hidden = !ok.length;
+  ok.forEach(([label, code, src]) => {
+    const row = document.createElement('div'); row.className = 'code-row';
+    const l = document.createElement('span'); l.className = 'code-label'; l.textContent = label || 'Code';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn small'; b.textContent = 'Show code';
+    b.addEventListener('click', () => {
+      const v = document.createElement('span'); v.className = 'code-val'; v.textContent = String(code);
+      b.replaceWith(v);
+    });
+    row.append(l, b);
+    if (src) { const s = document.createElement('span'); s.className = 'code-src'; s.textContent = 'From ' + src + '. Codes can differ between saves; try another listed one if it fails.'; row.append(s); }
+    box.append(row);
+  });
+}
 function openDetails(id, trigger) {
   const sp = spotById.get(id); if (!sp) return;
   closeChooser(false);
@@ -5622,6 +5726,7 @@ function openDetails(id, trigger) {
   $('dWhat').textContent = sp.what || '—';
   $('dSources').textContent = Array.isArray(sp.sources) && sp.sources.length ? sp.sources.join(', ') : '—';
   updateDetailsFound(); updateCoords(); updatePlaced(); updateLockNote(); updateNear(); updateVideos(sp);
+  renderCodes($('dCodes'), $('dCodesBox'), sp.codes);
   details.hidden = false; stage.classList.add('details-open');
   details.scrollTop = 0;
   lastTrigger = trigger || null;
@@ -5756,6 +5861,7 @@ function openPlace(id, trigger) {
   setPhoto($('pPhoto'), $('pPhotoImg'), $('pPhotoCap'), p, title);
   $('pRealBox').hidden = !p.real; $('pReal').textContent = p.real;
   $('pNotesBox').hidden = !p.n.length; $('pNotes').textContent = p.n.join('. ') + (p.n.length ? '.' : '');
+  renderCodes($('pCodes'), $('pCodesBox'), (GEO.codes || {})[p.id]);
   const near = model.spots.map(sp => [sp, Math.hypot(sp.x - p.x, sp.y - p.y)]).filter(a => a[1] <= 600).sort((a, b) => a[1] - b[1]).slice(0, 6);
   const ul = $('pNear'); ul.textContent = '';
   near.forEach(([sp, d]) => {
